@@ -172,12 +172,17 @@
   // 실내만 (이슈 #2): 켜져 있으면 indoor 가 true 인 장소만 본다
   const shown = (list) => (state.indoorOnly ? list.filter((p) => p.indoor === true) : list);
 
+  // 사진: http(s) 주소나 저장소 안의 images/*.svg 만 쓴다. 못 불러오면 종류 아이콘이 그대로 보인다.
+  const photoUrl = (p) => (/^images\/[\w.-]+\.svg$/.test(p.image || '') ? p.image : (safeUrl(p.image)?.href || ''));
+  const photo = (p, cls) => { const u = photoUrl(p); return u ? `<img class="${cls}" src="${esc(u)}" alt="${esc(p.name)} 사진" loading="lazy" decoding="async">` : ''; };
+  document.addEventListener('error', (e) => { if (e.target.matches?.('.photo')) e.target.remove(); }, true);
+
   const renderSpotlight = (list) => {
     if (!list.length) { els.spotlight.innerHTML = ''; return; }
     const p = list[0];
     els.spotlight.innerHTML = `
       <article class="spotlight" aria-label="짐보의 첫 추천: ${esc(p.name)}">
-        <div class="spotlight__art">${kindIcon(p.kind, '')}<span class="spotlight__badge">짐보 PICK</span></div>
+        <div class="spotlight__art">${kindIcon(p.kind, '')}${photo(p, 'photo spotlight__photo')}<span class="spotlight__badge">짐보 PICK</span></div>
         <div class="spotlight__body">
           <span class="spotlight__no">No. <b>01</b> / ${pad2(list.length)} · ${esc(p.region)}행</span>
           <h3 class="spotlight__name">${esc(p.name)}</h3>
@@ -207,6 +212,7 @@
 
   const ticketHtml = (p, no, total, i) => `
     <article class="ticket" style="--i:${i}" aria-label="${esc(p.name)}">
+      ${photo(p, 'photo ticket__photo')}
       <div class="ticket__main">
         <div class="ticket__no"><span>No. <b>${pad2(no)}</b> / ${pad2(total)}</span><span>${esc(p.region)}행</span></div>
         <h3 class="ticket__name">${esc(p.name)}</h3>
