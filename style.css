@@ -1,0 +1,215 @@
+/* 떠나보드 — 디자인 값은 taste/adobe-kr 의 :root 값과 Rules 를 따른다. */
+:root {
+  --ground: #ffffff;
+  --panel: #f8f8f8;
+  --ink: #2c2c2c;
+  --title: #000b1d;
+  --ink-soft: #686868;
+  --line: #e8e8e8;
+  --line-strong: #d4d4d4;
+  --accent: #3b63fb;
+  --accent-hover: #274dea;
+  --focus: #378ef0;
+  --board: #000b1d;
+  --board-tile: #0d1830;
+  --board-ink: #f8f8f8;
+  --sans: 'Source Sans 3', 'Noto Sans KR', 'Trebuchet MS', sans-serif;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --gutter: 16px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font: 400 16px/24px var(--sans);
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; }
+button { font: inherit; }
+
+.wrap { width: min(100% - 2 * var(--gutter), 1200px); margin-inline: auto; }
+@media (min-width: 900px) { .wrap { width: min(83.4%, 1200px); } }
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip { position: absolute; left: 16px; top: -48px; z-index: 10; padding: 8px 16px; border-radius: 20px; background: var(--title); color: #fff; font-weight: 700; text-decoration: none; }
+.skip:focus { top: 12px; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+.detail { margin: 0 0 16px; font: 700 12px/15px var(--sans); letter-spacing: .02em; text-transform: uppercase; color: var(--ink-soft); }
+
+/* ── 상단 바 ── */
+.top { border-bottom: 1px solid var(--line); }
+.top__inner { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font: 700 20px/25px var(--sans); color: var(--title); border-radius: 8px; }
+.brand__mark { width: 28px; height: 28px; }
+.top__clock { font: 700 14px/18px var(--sans); color: var(--ink-soft); font-variant-numeric: tabular-nums; letter-spacing: .04em; }
+
+/* ── 히어로 ── */
+.hero { padding: 48px 0 32px; }
+.hero h1 { margin: 0 0 16px; font: 700 36px/45px var(--sans); color: var(--title); }
+.hero__lead { margin: 0; max-width: 34em; font: 400 18px/27px var(--sans); color: var(--ink); }
+@media (min-width: 900px) {
+  .hero { padding: 80px 0 40px; }
+  .hero h1 { font-size: 44px; line-height: 55px; }
+  .hero__lead { font-size: 20px; line-height: 30px; }
+}
+
+/* ── 출발 안내판 ── */
+.board {
+  position: relative;
+  border-radius: 16px;
+  background: var(--board);
+  color: var(--board-ink);
+  padding: 16px;
+  overflow: hidden;
+}
+.board::after { /* 안내판 유리의 얇은 반사광 */
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgb(255 255 255 / .06), rgb(255 255 255 / 0) 40%);
+}
+.board__row { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "flaps flaps" "count status"; gap: 12px 16px; align-items: center; }
+.board__row--head { display: none; }
+.flaps { grid-area: flaps; display: flex; gap: 6px; }
+.board__count { grid-area: count; display: flex; align-items: baseline; gap: 4px; font: 700 28px/35px var(--sans); font-variant-numeric: tabular-nums; }
+.board__count small { font: 700 14px/18px var(--sans); color: #b6b6b6; }
+.board__status { grid-area: status; justify-self: end; display: inline-flex; align-items: center; gap: 8px; font: 700 14px/18px var(--sans); color: #b6b6b6; }
+.board__status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #686868; }
+.board__status.is-open { color: var(--board-ink); }
+.board__status.is-open::before { background: var(--accent); box-shadow: 0 0 0 4px rgb(59 99 251 / .25); animation: pulse 2.4s var(--ease) infinite; }
+@keyframes pulse { 50% { box-shadow: 0 0 0 7px rgb(59 99 251 / 0); } }
+
+@media (min-width: 900px) {
+  .board { padding: 24px 32px 28px; }
+  .board__row { grid-template-columns: 1fr 160px 160px; grid-template-areas: "flaps count status"; gap: 24px; }
+  .board__row--head { display: grid; margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid rgb(255 255 255 / .1); font: 700 12px/15px var(--sans); letter-spacing: .04em; color: #909090; }
+  .board__row--head span:nth-child(2), .board__row--head span:nth-child(3) { justify-self: start; }
+  .board__status { justify-self: start; }
+  .board__count { font-size: 36px; line-height: 45px; }
+}
+
+/* 플립 타일 — 위·아래 반쪽과 가운데 이음선 */
+.tile {
+  position: relative;
+  width: 56px; height: 72px;
+  border-radius: 8px;
+  background: var(--board-tile);
+  display: grid; place-items: center;
+  font: 700 36px/1 var(--sans);
+  color: var(--board-ink);
+  box-shadow: inset 0 -1px 0 rgb(255 255 255 / .04), 0 1px 0 rgb(0 0 0 / .4);
+  perspective: 300px;
+}
+.tile::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 2px; margin-top: -1px; background: var(--board); z-index: 1; }
+.tile::after { content: ""; position: absolute; inset: 0 0 50% 0; border-radius: 8px 8px 0 0; background: rgb(255 255 255 / .035); }
+.tile.is-flip { animation: flip 90ms linear; }
+@keyframes flip { 0% { transform: rotateX(0); } 50% { transform: rotateX(-80deg); } 100% { transform: rotateX(0); } }
+.tile--blank { color: transparent; }
+@media (min-width: 900px) { .tile { width: 72px; height: 92px; font-size: 48px; } }
+
+/* ── 행선지 탭 ── */
+.tabs {
+  display: flex; gap: 8px; margin: 24px 0 0; padding: 4px 2px 8px;
+  overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none;
+}
+.tabs::-webkit-scrollbar { display: none; }
+.tab {
+  flex: none; scroll-snap-align: start;
+  display: inline-flex; align-items: center; gap: 8px;
+  min-height: 40px; padding: 7px 18px 8px;
+  border: 2px solid var(--ink); border-radius: 20px;
+  background: transparent; color: var(--ink);
+  font: 700 17px/20px var(--sans); cursor: pointer;
+  transition: background-color 130ms ease, color 130ms ease, border-color 130ms ease;
+}
+.tab__n { font: 700 12px/15px var(--sans); font-variant-numeric: tabular-nums; padding: 2px 7px; border-radius: 10px; background: var(--panel); color: var(--ink-soft); transition: inherit; }
+.tab:hover { background: #000; border-color: #000; color: #fff; }
+.tab:hover .tab__n { background: rgb(255 255 255 / .16); color: #fff; }
+.tab[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.tab[aria-selected="true"] .tab__n { background: rgb(255 255 255 / .2); color: #fff; }
+.tab[aria-selected="true"]:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+
+/* ── 탑승권 카드 ── */
+.tickets-section { padding: 24px 0 80px; }
+.tickets { display: grid; grid-template-columns: 1fr; gap: 16px; outline: none; }
+@media (min-width: 640px) { .tickets { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1100px) { .tickets { grid-template-columns: repeat(3, 1fr); gap: 24px; } }
+
+.ticket {
+  --notch: 12px;
+  position: relative;
+  display: grid; grid-template-rows: 1fr auto;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--ground);
+  transition: border-color 160ms ease, transform 240ms var(--ease);
+}
+.ticket:hover { border-color: var(--line-strong); transform: translateY(-2px); }
+.ticket__main { padding: 24px 24px 20px; }
+.ticket__no { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; font: 700 12px/15px var(--sans); letter-spacing: .04em; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.ticket__no b { color: var(--accent); font-weight: 700; }
+.ticket__name { margin: 0 0 8px; font: 700 20px/25px var(--sans); color: var(--title); }
+.ticket__desc { margin: 0; font: 400 16px/24px var(--sans); color: var(--ink); }
+
+/* 절취선과 양쪽 반원 홈 */
+.ticket__stub {
+  position: relative;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 16px 24px 18px;
+  border-top: 2px dashed var(--line);
+  border-radius: 0 0 16px 16px;
+  background: var(--panel);
+}
+.ticket__stub::before, .ticket__stub::after {
+  content: ""; position: absolute; top: calc(var(--notch) * -1 - 1px);
+  width: calc(var(--notch) * 2); height: calc(var(--notch) * 2); border-radius: 50%;
+  background: var(--ground); border: 1px solid var(--line);
+}
+.ticket__stub::before { left: calc(var(--notch) * -1 - 1px); clip-path: inset(0 0 0 50%); }
+.ticket__stub::after { right: calc(var(--notch) * -1 - 1px); clip-path: inset(0 50% 0 0); }
+.ticket:hover .ticket__stub::before, .ticket:hover .ticket__stub::after { border-color: var(--line-strong); }
+
+.stamp {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 3px 10px 4px; border: 2px solid var(--title); border-radius: 8px;
+  font: 700 14px/18px var(--sans); color: var(--title);
+  transform: rotate(-3deg);
+}
+.stamp::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+.source { display: inline-flex; align-items: center; gap: 4px; font: 700 14px/18px var(--sans); color: var(--accent-hover); text-decoration: underline; text-underline-offset: 3px; border-radius: 4px; }
+.source:hover { color: #1d3ecf; }
+.source svg { width: 12px; height: 12px; }
+
+/* 등장 모션: 60ms 간격, 8px 상승 */
+.ticket.is-in { animation: rise 480ms var(--ease) both; animation-delay: calc(var(--i) * 60ms); }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* 빈 상태 · 오류 상태 */
+.notice {
+  grid-column: 1 / -1;
+  display: grid; gap: 8px; justify-items: start;
+  padding: 40px 24px;
+  border: 2px dashed var(--line-strong); border-radius: 16px;
+  background: var(--panel);
+}
+.notice h2 { margin: 0; font: 700 24px/30px var(--sans); color: var(--title); }
+.notice p { margin: 0; max-width: 36em; color: var(--ink); }
+.notice code { padding: 2px 6px; border-radius: 4px; background: var(--ground); border: 1px solid var(--line); font: 400 14px/21px 'Roboto Mono', menlo, monospace; }
+.notice__plane { width: 48px; height: 48px; margin-bottom: 8px; }
+
+/* 스켈레톤 */
+.ghost { height: 196px; border-radius: 16px; background: linear-gradient(90deg, var(--panel) 0%, #f0f0f0 50%, var(--panel) 100%); background-size: 200% 100%; animation: shimmer 1.2s linear infinite; }
+@keyframes shimmer { to { background-position: -200% 0; } }
+
+.foot { padding: 32px 0 48px; border-top: 1px solid var(--line); color: var(--ink-soft); font: 400 14px/21px var(--sans); }
+.foot p { margin: 0; }
+.foot strong { color: var(--ink); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .ticket.is-in { opacity: 1; transform: none; }
+}

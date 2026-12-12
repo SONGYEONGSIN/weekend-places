@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>떠나보드 · 주말 여행 행선지</title>
+  <meta name="description" content="지역을 고르면 갈 만한 곳을 탑승권 카드로 보여 주는 주말 여행 앱">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23000b1d'/%3E%3Cpath d='M8 20h16M18 13l6 7-6 7' stroke='%233b63fb' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round' transform='translate(0 -4)'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&family=Source+Sans+3:wght@400;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#tickets">탑승권으로 바로 가기</a>
+
+  <header class="top">
+    <div class="wrap top__inner">
+      <a class="brand" href="./" aria-label="떠나보드 처음으로">
+        <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#000b1d"/>
+          <path d="M8 16h16M18 9l6 7-6 7" stroke="#3b63fb" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>떠나보드</span>
+      </a>
+      <span class="top__clock" id="clock" aria-hidden="true">--:--</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero wrap" aria-labelledby="title">
+      <p class="detail">Weekend Departures · 주말 출발</p>
+      <h1 id="title">떠나보드</h1>
+      <p class="hero__lead">이번 주말, 어디로 떠날까? 보드에서 행선지를 골라 보세요.</p>
+    </section>
+
+    <section class="wrap" aria-label="출발 안내판">
+      <div class="board" id="board">
+        <div class="board__row board__row--head" aria-hidden="true">
+          <span>행선지</span><span>갈 만한 곳</span><span>상태</span>
+        </div>
+        <div class="board__row">
+          <div class="flaps" id="flaps" aria-hidden="true"></div>
+          <div class="board__count"><span id="count">--</span><small>곳</small></div>
+          <div class="board__status" id="status">준비 중</div>
+        </div>
+        <p class="sr-only" id="announce" aria-live="polite"></p>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="행선지 고르기" id="tabs"></div>
+    </section>
+
+    <section class="wrap tickets-section">
+      <div class="tickets" id="tickets" role="tabpanel" tabindex="-1" aria-live="off"></div>
+    </section>
+  </main>
+
+  <footer class="foot wrap">
+    <p>장소 정보는 카드마다 붙은 <strong>출처</strong>에서 가져왔어요. 영업시간·가격처럼 자주 바뀌는 정보는 넣지 않았습니다.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
