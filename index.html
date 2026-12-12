@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>떠나보드 · 주말 여행 행선지</title>
-  <meta name="description" content="지역을 고르면 갈 만한 곳을 탑승권 카드로 보여 주는 주말 여행 앱">
+  <title>떠나보드 · 짐보와 고르는 주말 행선지</title>
+  <meta name="description" content="여행 가방 캐릭터 짐보와 함께 지역을 고르면 갈 만한 곳을 탑승권 카드로 보여 주는 주말 여행 앱">
   <meta name="theme-color" content="#ffffff">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23000b1d'/%3E%3Cpath d='M8 20h16M18 13l6 7-6 7' stroke='%233b63fb' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round' transform='translate(0 -4)'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='9' width='22' height='19' rx='6' fill='%23ffc93c' stroke='%23000b1d' stroke-width='2.4'/%3E%3Cpath d='M12 9V6.5A2.5 2.5 0 0 1 14.5 4h3A2.5 2.5 0 0 1 20 6.5V9' fill='none' stroke='%23000b1d' stroke-width='2.4'/%3E%3Ccircle cx='12.5' cy='17' r='1.8' fill='%23000b1d'/%3E%3Ccircle cx='19.5' cy='17' r='1.8' fill='%23000b1d'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&family=Source+Sans+3:wght@400;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&family=Source+Sans+3:wght@400;700;900&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -19,23 +19,49 @@
     <div class="wrap top__inner">
       <a class="brand" href="./" aria-label="떠나보드 처음으로">
         <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
-          <rect width="32" height="32" rx="8" fill="#000b1d"/>
-          <path d="M8 16h16M18 9l6 7-6 7" stroke="#3b63fb" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="5" y="9" width="22" height="19" rx="6" fill="#ffc93c" stroke="#000b1d" stroke-width="2.4"/>
+          <path d="M12 9V6.5A2.5 2.5 0 0 1 14.5 4h3A2.5 2.5 0 0 1 20 6.5V9" fill="none" stroke="#000b1d" stroke-width="2.4"/>
+          <circle cx="12.5" cy="17" r="1.8" fill="#000b1d"/><circle cx="19.5" cy="17" r="1.8" fill="#000b1d"/>
         </svg>
         <span>떠나보드</span>
       </a>
+      <nav class="nav" aria-label="섹션 바로 가기">
+        <a href="#board-section">출발판</a>
+        <a href="#overview">한눈에</a>
+        <a href="#guide">수칙</a>
+        <a href="#sources">출처</a>
+      </nav>
       <span class="top__clock" id="clock" aria-hidden="true">--:--</span>
     </div>
   </header>
 
   <main>
+    <!-- ① 히어로 -->
     <section class="hero wrap" aria-labelledby="title">
-      <p class="detail">Weekend Departures · 주말 출발</p>
-      <h1 id="title">떠나보드</h1>
-      <p class="hero__lead">이번 주말, 어디로 떠날까? 보드에서 행선지를 골라 보세요.</p>
+      <div class="hero__text">
+        <p class="detail">Weekend Departures · 짐보와 주말 출발</p>
+        <h1 id="title">떠나보드</h1>
+        <p class="hero__lead">이번 주말, 어디로 떠날까? 보드에서 행선지를 골라 보세요.</p>
+        <div class="hero__ctas">
+          <a class="btn btn--blue" href="#tickets">탑승권 보기</a>
+          <a class="btn btn--line" href="#guide">여행 수칙</a>
+        </div>
+        <dl class="stats" id="stats" aria-label="한눈에 보는 숫자">
+          <div><dt>행선지</dt><dd data-stat="regions">-</dd></div>
+          <div><dt>갈 만한 곳</dt><dd data-stat="places">-</dd></div>
+          <div><dt>출처 사이트</dt><dd data-stat="sources">-</dd></div>
+        </dl>
+      </div>
+      <figure class="buddy" id="buddy" aria-labelledby="bubble">
+        <div class="buddy__blob" aria-hidden="true"></div>
+        <p class="bubble" id="bubble" aria-live="polite">짐 싸는 중…</p>
+        <div class="buddy__stage" id="buddy-stage" aria-hidden="true"></div>
+        <figcaption class="buddy__name">여행 가방 <b>짐보</b></figcaption>
+      </figure>
     </section>
 
-    <section class="wrap" aria-label="출발 안내판">
+    <!-- ② 출발 안내판 + 탭 -->
+    <section class="wrap section" id="board-section" aria-label="출발 안내판">
       <div class="board" id="board">
         <div class="board__row board__row--head" aria-hidden="true">
           <span>행선지</span><span>갈 만한 곳</span><span>상태</span>
@@ -47,19 +73,80 @@
         </div>
         <p class="sr-only" id="announce" aria-live="polite"></p>
       </div>
-
       <div class="tabs" role="tablist" aria-label="행선지 고르기" id="tabs"></div>
     </section>
 
-    <section class="wrap tickets-section">
-      <div class="tickets" id="tickets" role="tabpanel" tabindex="-1" aria-live="off"></div>
+    <!-- ③ 스포트라이트 + ④ 필터 칩 + 탑승권 -->
+    <section class="wrap section" id="tickets" tabindex="-1" aria-labelledby="picks-title">
+      <div class="section__head">
+        <p class="detail">짐보의 첫 추천</p>
+        <h2 class="section__title" id="picks-title">어디부터 가 볼까?</h2>
+      </div>
+      <div id="panel" role="tabpanel">
+        <div id="spotlight"></div>
+        <div class="filters" id="filters" role="group" aria-label="종류로 거르기"></div>
+        <div class="tickets" id="ticket-list"></div>
+      </div>
+    </section>
+
+    <!-- ⑤ 한눈에 보는 행선지 -->
+    <section class="wrap section" id="overview" aria-labelledby="overview-title">
+      <div class="section__head">
+        <p class="detail">한눈에 보는 행선지</p>
+        <h2 class="section__title" id="overview-title">어디에 갈 곳이 많을까?</h2>
+        <p class="section__lead">막대를 누르면 그 지역으로 바로 갈아탈 수 있어요.</p>
+      </div>
+      <div class="chart" id="chart"></div>
+      <table class="sr-only" id="chart-table"><caption>지역별 갈 만한 곳 수</caption><thead><tr><th>지역</th><th>장소 수</th><th>종류</th></tr></thead><tbody></tbody></table>
+    </section>
+
+    <!-- ⑥ 짐보의 여행 수칙 -->
+    <section class="wrap section" id="guide" aria-labelledby="guide-title">
+      <div class="section__head">
+        <p class="detail">짐보의 여행 수칙</p>
+        <h2 class="section__title" id="guide-title">세 걸음이면 출발 준비 끝</h2>
+      </div>
+      <ol class="steps">
+        <li class="step">
+          <span class="step__no">1</span>
+          <svg class="step__icon" viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="14" width="52" height="36" rx="10" fill="#000b1d"/><rect x="12" y="22" width="14" height="20" rx="4" fill="#0d1830"/><rect x="29" y="22" width="14" height="20" rx="4" fill="#0d1830"/><path d="M15 32h8M32 32h8" stroke="#f8f8f8" stroke-width="3" stroke-linecap="round"/><circle cx="50" cy="32" r="3" fill="#3b63fb"/></svg>
+          <h3>행선지 고르기</h3>
+          <p>보드 아래 탭에서 지역을 누르면 짐보가 옷을 갈아입고 안내해요.</p>
+        </li>
+        <li class="step">
+          <span class="step__no">2</span>
+          <svg class="step__icon" viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="12" width="48" height="40" rx="10" fill="#fff" stroke="#000b1d" stroke-width="3"/><path d="M8 38h48" stroke="#000b1d" stroke-width="3" stroke-dasharray="4 4"/><path d="M18 24h20M18 30h12" stroke="#000b1d" stroke-width="3" stroke-linecap="round"/><rect x="38" y="42" width="12" height="6" rx="2" fill="#3b63fb"/></svg>
+          <h3>탑승권 확인하기</h3>
+          <p>장소마다 종류 도장과 한 줄 설명이 있어요. 종류 칩으로 골라 볼 수도 있어요.</p>
+        </li>
+        <li class="step">
+          <span class="step__no">3</span>
+          <svg class="step__icon" viewBox="0 0 64 64" aria-hidden="true"><circle cx="28" cy="28" r="16" fill="#fff" stroke="#000b1d" stroke-width="3"/><path d="M40 40l12 12" stroke="#000b1d" stroke-width="5" stroke-linecap="round"/><path d="M22 28h12M28 22v12" stroke="#3b63fb" stroke-width="3" stroke-linecap="round"/></svg>
+          <h3>출처에서 최신 정보 보기</h3>
+          <p>영업시간과 가격은 자주 바뀌어서 일부러 넣지 않았어요. 떠나기 전 출처를 눌러 확인하세요.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ⑦ 출처 노트 -->
+    <section class="wrap section" id="sources" aria-labelledby="sources-title">
+      <div class="section__head">
+        <p class="detail">출처 노트</p>
+        <h2 class="section__title" id="sources-title">어디서 모았을까?</h2>
+        <p class="section__lead" id="sources-lead">장소 정보는 아래 사이트에서 모았어요.</p>
+      </div>
+      <ul class="source-chips" id="source-chips"></ul>
     </section>
   </main>
 
-  <footer class="foot wrap">
-    <p>장소 정보는 카드마다 붙은 <strong>출처</strong>에서 가져왔어요. 영업시간·가격처럼 자주 바뀌는 정보는 넣지 않았습니다.</p>
+  <footer class="foot">
+    <div class="wrap foot__inner">
+      <svg class="foot__buddy" viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="20" width="44" height="36" rx="12" fill="#ffc93c" stroke="#000b1d" stroke-width="3"/><path d="M24 20v-6a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v6" fill="none" stroke="#000b1d" stroke-width="3"/><path d="M24 36q3-3 6 0M34 36q3-3 6 0" fill="none" stroke="#000b1d" stroke-width="3" stroke-linecap="round"/><ellipse cx="20" cy="42" rx="4" ry="2.5" fill="#ff8fa3"/><ellipse cx="44" cy="42" rx="4" ry="2.5" fill="#ff8fa3"/></svg>
+      <p>즐거운 주말 되세요! <span>짐보는 떠나보드의 오리지널 캐릭터예요.</span></p>
+    </div>
   </footer>
 
+  <div class="tooltip" id="tooltip" role="tooltip" hidden></div>
   <script src="app.js"></script>
 </body>
 </html>
