@@ -1,5 +1,5 @@
 {
-  "regions": ["서울", "부산", "강릉", "제주"],
+  "regions": ["서울", "부산", "강릉", "경주", "제주"],
   "places": [
     { "region": "서울", "name": "경복궁", "desc": "조선의 으뜸 궁궐, 다섯 궁궐 중 가장 크다", "kind": "궁궐", "source": "https://www.skysonar.com/en-us/guides/city-guides/things-to-do-in-seoul" },
     { "region": "서울", "name": "창덕궁", "desc": "후원이 아름다운 유네스코 세계유산 궁궐", "kind": "궁궐", "source": "https://www.skysonar.com/en-us/guides/city-guides/things-to-do-in-seoul" },
@@ -22,6 +22,14 @@
     { "region": "강릉", "name": "오죽헌", "desc": "율곡 이이가 태어난 검은 대나무 집", "kind": "유적", "source": "https://tweetworldtravel.com/more-information/gangneung-travel-guide-gyeongpo-beach-anmok-ojukheon" },
     { "region": "강릉", "name": "경포대", "desc": "경포호와 산을 내려다보는 옛 정자", "kind": "정자", "source": "https://www.thesouthkoreaguide.com/city/gangneung/things-to-do/" },
     { "region": "강릉", "name": "정동진", "desc": "해돋이 명소로 이름난 동해 바닷가", "kind": "바다", "source": "https://koreatripkit.com/gangneung-travel-guide/" },
-    { "region": "강릉", "name": "선교장", "desc": "정원이 아름다운 조선 사대부 고택", "kind": "고택", "source": "https://www.nationalgeographic.com/travel/article/south-korean-cities-worth-exploring-beyond-seoul" }
+    { "region": "강릉", "name": "선교장", "desc": "정원이 아름다운 조선 사대부 고택", "kind": "고택", "source": "https://www.nationalgeographic.com/travel/article/south-korean-cities-worth-exploring-beyond-seoul" },
+
+    { "region": "경주", "name": "불국사", "desc": "다보탑과 석가탑이 선 신라 대표 사찰", "kind": "사찰", "source": "https://www.lonelyplanet.com/articles/top-things-to-do-in-gyeongju" },
+    { "region": "경주", "name": "석굴암", "desc": "토함산에 자리한 유네스코 세계유산 석굴", "kind": "유적", "source": "https://ae.trip.com/moments/poi-seokguram-grotto-78894" },
+    { "region": "경주", "name": "대릉원", "desc": "신라 왕릉이 언덕처럼 모인 고분 공원", "kind": "유적", "source": "https://www.lonelyplanet.com/articles/top-things-to-do-in-gyeongju" },
+    { "region": "경주", "name": "첨성대", "desc": "동양에서 가장 오래된 돌 천문대", "kind": "유적", "source": "https://theculturetrip.com/asia/south-korea/articles/9-things-to-see-and-do-in-gyeongju-koreas-museum-without-walls" },
+    { "region": "경주", "name": "동궁과 월지", "desc": "밤 연못에 비친 신라 궁궐 야경 명소", "kind": "궁궐", "source": "https://www.lonelyplanet.com/articles/top-things-to-do-in-gyeongju" },
+    { "region": "경주", "name": "양동마을", "desc": "조선 양반 가문이 지금도 사는 세계유산 마을", "kind": "마을", "source": "https://www.reddit.com/r/koreatravel/comments/1yd6t78/beyond_seoul_the_quiet_beauty_of_south_koreas/" },
+    { "region": "경주", "name": "국립경주박물관", "desc": "신라 금관과 성덕대왕신종을 보는 곳", "kind": "박물관", "source": "https://theculturetrip.com/asia/south-korea/articles/the-best-things-to-do-in-gyeongju" }
   ]
 }
