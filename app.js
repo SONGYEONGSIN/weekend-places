@@ -242,10 +242,9 @@
     els.chartBody.innerHTML = rows.map(({ r, list }) =>
       `<tr><td>${esc(r)}</td><td>${list.length}</td><td>${esc([...kindsOf(list)].map(([k, n]) => `${k} ${n}`).join(', ') || '없음')}</td></tr>`).join('');
 
-    // 화면에 들어오면 막대가 자라난다
+    // 막대는 처음 그린 직후 자라난다(스크롤 여부와 관계없이 항상 값이 보이게).
     const grow = () => els.chart.querySelectorAll('.bar__fill').forEach((f) => { f.style.width = `${f.dataset.w}%`; });
-    if (reduceMotion.matches || !('IntersectionObserver' in window)) grow();
-    else new IntersectionObserver((ents, io) => { if (ents.some((e) => e.isIntersecting)) { grow(); io.disconnect(); } }, { threshold: .3 }).observe(els.chart);
+    if (reduceMotion.matches) grow(); else requestAnimationFrame(() => requestAnimationFrame(grow));
 
     const show = (bar, x, y) => {
       els.tooltip.innerHTML = `<b>${esc(bar.dataset.region)} · ${bar.querySelector('.bar__val').firstChild.textContent}곳</b>${esc(bar.dataset.kinds)}`;
