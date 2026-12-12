@@ -1,0 +1,18 @@
+name: 데이터 검사
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check-places:
+    name: check-places
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - name: places.json 검사 (필수 칸 · indoor · 이미지 주소)
+        run: python3 scripts/check_places.py
