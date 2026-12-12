@@ -19,7 +19,7 @@
   const OUTFITS = { 서울: 'gat', 부산: 'shades', 강릉: 'coffee' };
   const KIND_ICON = { 궁궐: 'roof', 정자: 'roof', 고택: 'roof', 사찰: 'roof', 유적: 'roof', 마을: 'house', 바다: 'wave', 산: 'mountain', 전망대: 'tower', 공원: 'tree', 박물관: 'museum', 시장: 'market', 거리: 'cup' };
 
-  const state = { regions: [], places: [], current: null, kind: '전체', tileCount: 3, flapTimer: null };
+  const state = { regions: [], places: [], current: null, kind: '전체', indoorOnly: false, tileCount: 3, flapTimer: null };
 
   // ── 유틸 ──
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -169,6 +169,9 @@
     const u = safeUrl(p.source);
     return u ? `<a class="source" href="${esc(u.href)}" target="_blank" rel="noopener">출처 ${arrow}<span class="sr-only">(${esc(host(p.source))}, 새 탭)</span></a>` : '';
   };
+  // 실내만 (이슈 #2): 켜져 있으면 indoor 가 true 인 장소만 본다
+  const shown = (list) => (state.indoorOnly ? list.filter((p) => p.indoor === true) : list);
+
   const renderSpotlight = (list) => {
     if (!list.length) { els.spotlight.innerHTML = ''; return; }
     const p = list[0];
@@ -188,15 +191,18 @@
   // ── ④ 필터 칩 + 탑승권 ──
   const renderFilters = (list) => {
     if (!list.length) { els.filters.innerHTML = ''; return; }
-    const chips = [['전체', list.length], ...kindsOf(list)];
-    els.filters.innerHTML = chips.map(([k, n]) =>
+    const indoorN = list.filter((p) => p.indoor === true).length;
+    const vis = shown(list);
+    const chips = [['전체', vis.length], ...kindsOf(vis)];
+    els.filters.innerHTML = `<button type="button" class="chip chip--rain" data-indoor aria-pressed="${state.indoorOnly}">☔ 실내만 <small>${indoorN}</small></button>` + chips.map(([k, n]) =>
       `<button type="button" class="chip" data-kind="${esc(k)}" aria-pressed="${k === state.kind}">${esc(k)} <small>${n}</small></button>`).join('');
   };
   els.filters.addEventListener('click', (e) => {
     const c = e.target.closest('.chip'); if (!c) return;
-    state.kind = c.dataset.kind;
+    if (c.hasAttribute('data-indoor')) { state.indoorOnly = !state.indoorOnly; state.kind = '전체'; }
+    else state.kind = c.dataset.kind;
     const list = inRegion(state.current);
-    renderFilters(list); renderTickets(list);
+    renderSpotlight(shown(list)); renderFilters(list); renderTickets(list);
   });
 
   const ticketHtml = (p, no, total, i) => `
@@ -210,7 +216,12 @@
       <div class="ticket__stub"><span class="stamp">${esc(p.kind)}</span>${sourceLink(p)}</div>
     </article>`;
 
-  const renderTickets = (list) => {
+  const renderTickets = (all) => {
+    const list = shown(all);
+    if (all.length && !list.length) {
+      els.list.innerHTML = `<div class="notice" style="grid-column:1/-1"><h3>${esc(state.current)}에는 실내 장소가 아직 없어요</h3><p>'☔ 실내만'을 한 번 더 누르면 모든 장소가 다시 보여요.</p></div>`;
+      return;
+    }
     if (!list.length) {
       els.list.innerHTML = `<div class="notice" style="grid-column:1/-1">
         <div class="notice__buddy">${jimboSvg({ region: state.current, sleeping: true })}</div>
@@ -222,7 +233,7 @@
       .filter(({ p }) => state.kind === '전체' || p.kind === state.kind);
     els.list.innerHTML = rest.length
       ? rest.map(({ p, no }, i) => ticketHtml(p, no, list.length, i)).join('')
-      : `<div class="notice" style="grid-column:1/-1"><h3>이 종류는 위 추천 한 곳뿐이에요</h3><p>다른 종류 칩을 눌러 보세요.</p></div>`;
+      : `<div class="notice" style="grid-column:1/-1"><h3>${state.indoorOnly && state.kind === '전체' ? '실내 장소는' : '이 종류는'} 위 추천 한 곳뿐이에요</h3><p>다른 칩을 눌러 보세요.</p></div>`;
     if (!reduceMotion.matches) els.list.querySelectorAll('.ticket').forEach((t) => t.classList.add('is-in'));
   };
 
@@ -290,7 +301,7 @@
     });
     els.chart.querySelectorAll('.bar').forEach((b) => b.classList.toggle('is-current', b.dataset.region === region));
     flipTo(region); setBoard(region, list.length); drawBuddy(region, list.length, hop);
-    renderSpotlight(list); renderFilters(list); renderTickets(list);
+    renderSpotlight(shown(list)); renderFilters(list); renderTickets(list);
   };
 
   // ── 시작 ──
