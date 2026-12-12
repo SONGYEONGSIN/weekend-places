@@ -30,6 +30,11 @@
     { "region": "경주", "name": "첨성대", "desc": "동양에서 가장 오래된 돌 천문대", "kind": "유적", "source": "https://theculturetrip.com/asia/south-korea/articles/9-things-to-see-and-do-in-gyeongju-koreas-museum-without-walls" },
     { "region": "경주", "name": "동궁과 월지", "desc": "밤 연못에 비친 신라 궁궐 야경 명소", "kind": "궁궐", "source": "https://www.lonelyplanet.com/articles/top-things-to-do-in-gyeongju" },
     { "region": "경주", "name": "양동마을", "desc": "조선 양반 가문이 지금도 사는 세계유산 마을", "kind": "마을", "source": "https://www.reddit.com/r/koreatravel/comments/1yd6t78/beyond_seoul_the_quiet_beauty_of_south_koreas/" },
-    { "region": "경주", "name": "국립경주박물관", "desc": "신라 금관과 성덕대왕신종을 보는 곳", "kind": "박물관", "source": "https://theculturetrip.com/asia/south-korea/articles/the-best-things-to-do-in-gyeongju" }
+    { "region": "경주", "name": "국립경주박물관", "desc": "신라 금관과 성덕대왕신종을 보는 곳", "kind": "박물관", "source": "https://theculturetrip.com/asia/south-korea/articles/the-best-things-to-do-in-gyeongju" },
+
+    { "region": "제주", "name": "성산일출봉", "desc": "바다 위로 솟은 해돋이 명소 분화구", "kind": "산", "source": "https://www.fodors.com/world/asia/south-korea/jeju-island/things-to-do/sights" },
+    { "region": "제주", "name": "한라산", "desc": "남한에서 가장 높은 제주 한가운데 화산", "kind": "산", "source": "https://www.agoda.com/travel-guides/south-korea/jeju-island/top-things-to-do-in-jeju-island-hiking-hallasan-best-tours-attractions" },
+    { "region": "제주", "name": "만장굴", "desc": "걸어서 들어가는 유네스코 세계유산 용암동굴", "kind": "동굴", "source": "https://www.fodors.com/world/asia/south-korea/jeju-island/things-to-do/sights" },
+    { "region": "제주", "name": "우도", "desc": "배로 15분, 검은 모래 해변이 있는 작은 섬", "kind": "섬", "source": "https://www.trip.com/blog/things-to-do-in-jeju" }
   ]
 }
