@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 300" role="img" aria-label="우도 분위기 임시 그림">
+  <rect width="500" height="300" fill="#bfe6ff"/>
+  <circle cx="400" cy="70" r="34" fill="#ffc93c"/>
+  <path d="M0 190 Q125 170 250 190 T500 190 V300 H0 Z" fill="#3b9be6"/>
+  <path d="M120 200 Q170 120 260 130 Q340 140 380 200 Z" fill="#7bc47f" stroke="#000b1d" stroke-width="4"/>
+  <path d="M120 200 H380" stroke="#000b1d" stroke-width="4"/>
+  <path d="M150 230 h60 l-10 12 h-40 Z" fill="#fff" stroke="#000b1d" stroke-width="3"/>
+  <path d="M0 250 Q60 240 120 250 T240 250 T360 250 T500 250" stroke="#fff" stroke-width="4" fill="none" opacity=".7"/>
+</svg>
