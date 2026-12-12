@@ -287,6 +287,9 @@ table.sr-only { display: block; } /* 표는 width:1px 를 무시하고 내용만
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 
+/* 실내만 (이슈 #2) */
+.chip--rain { margin-right: 8px; }
+.chip--rain[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
 /* 장소 사진 (이슈 #3) */
 .photo { display: block; width: 100%; object-fit: cover; background: var(--tint); }
 .spotlight__photo { position: absolute; inset: 0; height: 100%; }
